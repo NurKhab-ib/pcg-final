@@ -1,0 +1,101 @@
+\documentclass[9pt,a4paper]{article}
+
+\usepackage[margin=1.35cm,top=1.15cm,bottom=1.15cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+
+\setlist{nosep,leftmargin=1.25em}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
+\titlespacing*{\subsection}{0pt}{3pt}{1pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.45em}{}
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.04}
+\pagestyle{plain}
+
+\title{Plantason: A Procedural Music Garden}
+\author{Nurbek Khabibullin}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.0cm}
+
+\section{Game idea}
+Plantason is a short 2D exploration and music-garden game made with Unity. The player enters a seeded cave with three natural biomes and an Ancient Garden. They collect plants, solve sound puzzles, and grow a garden. Each plant adds a musical part to a generated song. A song preview is available before the final goal. To restore the garden, the player needs three resonance stones and plants from all five music groups. The map is 72 by 48 cells, and each new run starts with no saved progress.
+
+\section{Detailed gameplay}
+\begin{enumerate}
+  \item \textbf{Explore.} Move with \texttt{WASD} or the arrow keys. Search the Blooming Meadow, Whispering Marsh, and Resonance Grove. Plant types and rare plants depend on the biome and its growing conditions.
+  \item \textbf{Collect and manage seeds.} Press \texttt{E} near a wild plant to collect one seed. The seed is added to the hotbar. The chest interface lets the player move seeds between the chest and the seven hotbar slots.
+  \item \textbf{Grow plants.} Select a hotbar slot with \texttt{1--7}, press \texttt{P} to enter planting mode, and click an empty garden cell. A plant must match the cell's moisture, fertility, light, and water rules. Right-click a garden plant to take it back.
+  \item \textbf{Solve resonance stones.} Press \texttt{E} near a stone. Listen to its tone sequence, then repeat it with \texttt{Z}, \texttt{X}, \texttt{C}, and \texttt{V}. Each solved stone gives one resonance shard. Garden music pauses while the puzzle plays.
+  \item \textbf{Compose and finish.} Plant at least one musical plant and press \texttt{E} near the altar to hear a preview. Press \texttt{E} again to pause or resume it. The garden is restored after all three stones are solved and the garden has plants from Rhythm, Bass, Strings, Melody, and Ambient.
+\end{enumerate}
+Plants make sounds with simple synthesized waveforms, not recorded instruments. Neighboring plants can also create extra parts: Bellflower and Echolily add echo, Strumleaf and Chordbloom add string notes, Bassvine and Hummbulb add a low drone, and Cracklegrass and Tambourbloom add shaker beats.
+
+\section{Applied algorithms}
+\textbf{Noise and tile-based generation.} Seeded Perlin noise builds moisture, fertility, light, and height fields. Fractal value noise adds hand-painted surface detail and irregular biome edges. Tile-based generation assigns a biome, floor, water state, and movement rules to each cell. A seed can repeat the same world~\cite{perlin,unity}.
+
+\textbf{Simulated Annealing.} Rare plants start with valid cells. The algorithm tests different positions and scores their distance from the entrance, garden, and other rare plants. It keeps a high-scoring arrangement~\cite{anneal}.
+
+\textbf{Poisson Disk Sampling.} The ground decorator places details with a minimum distance between them. This avoids dense clumps. Surface weights select grass, reeds, leaves, stones, or water marks~\cite{poisson}.
+
+\textbf{Formal music grammar.} A rule makes the form \texttt{Intro -- Main -- Variation -- Main -- Ending}. The planted species add their notes, beats, and instrument sounds to these sections. This gives the song a clear start, middle, and end~\cite{grammar}.
+
+\newpage
+\section{Plant catalogue and sounds}
+The 17 species belong to five music groups. Each plant has its own note pattern and synthesized sound role.
+
+\begingroup\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}X@{}}
+\textbf{Group} & \textbf{Plant} & \textbf{Sound in the generated song} \\\hline
+Rhythm & Rustlepod & Dry shaker; a soft, steady seed rattle \\
+Rhythm & Tambourbloom & Warm frame-drum hits \\
+Rhythm & Cracklegrass & Short, dry shaker clicks \\
+Rhythm & Thrumroot & Deep hollow drum beats \\
+Bass & Bassvine & Warm plucked bass notes \\
+Bass & Hummbulb & Low, calm sustained drone \\
+Bass & Resonance Oak & Very low, long wooden drone \\
+Strings & Strumleaf & Soft repeating plucked-string pattern \\
+Strings & Chordbloom & Warm three-note plucked chords \\
+Strings & Wanderstring & A free plucked-string phrase \\
+Melody & Bellflower & Clear bell notes; Echolily adds echo when nearby \\
+Melody & Whistlebloom & Short wooden flute phrases \\
+Melody & Glasspetal & Bright, high bell tones with a kalimba-like feel \\
+Ambient & Whisperdandelion & Quiet, airy wind-like tone \\
+Ambient & Echolily & Soft low water-like tone; adds echo to Bellflower \\
+Ambient & Starseed & High bell notes late in a phrase \\
+Ambient & Moonshard & Soft, choir-like sustained tone \\
+\end{tabularx}
+\endgroup
+
+\section{Individual impact}
+The project template names Nurbek Khabibullin as the author. His individual impact was to build and connect the core prototype: world generation, biome and surface rendering, rare plant placement, collecting and gardening, tone puzzles, and music generation. The supplied files list no other team members.
+
+\section{Screenshots}
+\begin{center}
+\makebox[0.49\textwidth][c]{\fbox{\parbox[c][1.12cm][c]{0.43\textwidth}{\centering\small Screenshot 1\\Generated cave and biomes}}}%
+\makebox[0.49\textwidth][c]{\fbox{\parbox[c][1.12cm][c]{0.43\textwidth}{\centering\small Screenshot 2\\Hand-drawn ground details}}}\\[2pt]
+\makebox[0.49\textwidth][c]{\fbox{\parbox[c][1.12cm][c]{0.43\textwidth}{\centering\small Screenshot 3\\Plants in the Ancient Garden}}}%
+\makebox[0.49\textwidth][c]{\fbox{\parbox[c][1.12cm][c]{0.43\textwidth}{\centering\small Screenshot 4\\A tone puzzle or generated song}}}
+\end{center}
+
+\section{References}
+\begingroup\scriptsize
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{perlin} K. Perlin, ``An Image Synthesizer,'' SIGGRAPH, 1985. \url{https://doi.org/10.1145/325334.325247}
+\bibitem{anneal} S. Kirkpatrick, C. D. Gelatt, and M. P. Vecchi, ``Optimization by Simulated Annealing,'' \emph{Science}, 1983. \url{https://doi.org/10.1126/science.220.4598.671}
+\bibitem{poisson} R. Bridson, ``Fast Poisson Disk Sampling in Arbitrary Dimensions,'' SIGGRAPH, 2007. \url{https://www.cs.ubc.ca/~rbridson/docs/bridson-siggraph07-poissondisk.pdf}
+\bibitem{grammar} F. Lerdahl and R. Jackendoff, \emph{A Generative Theory of Tonal Music}, MIT Press, 1983. \url{https://mitpress.mit.edu/9780262621076/a-generative-theory-of-tonal-music/}
+\bibitem{unity} Unity Technologies, ``Tilemaps,'' Unity Manual. \url{https://docs.unity.com/en-us/engine/6000.3/manual/unity2d/tilemaps}
+\end{thebibliography}
+\endgroup
+
+\end{document}
